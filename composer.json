@@ -1,6 +1,6 @@
 {
     "name": "andrey-tech/pdepend-cognitive-complexity",
-    "description": "Cognitive Complexity for the standard PDepend XML summary",
+    "description": "Cognitive Complexity for the standard PHP Depend XML summary",
     "type": "library",
     "keywords": [
         "pdepend",
