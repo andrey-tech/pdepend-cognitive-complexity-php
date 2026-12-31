@@ -1,6 +1,6 @@
 .idea/
 /composer.lock
 /vendor/
-/tools/infection/composer.lock
-/tools/infection/vendor/
+/tools/*/composer.lock
+/tools/*/vendor/
 /var/

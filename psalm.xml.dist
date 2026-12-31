@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <psalm
     xmlns="https://getpsalm.org/schema/config"
+    cacheDirectory="var/cache/psalm"
     errorLevel="1"
     ensureOverrideAttribute="false"
     runTaintAnalysis="true"

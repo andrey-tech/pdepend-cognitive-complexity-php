@@ -17,7 +17,13 @@
         "pdepend/pdepend": "^3.1"
     },
     "require-dev": {
-        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5 || ^13.4"
+        "phpmd/phpmd": "^3.0.0",
+        "phpstan/phpstan": "^2.4.1",
+        "phpstan/phpstan-phpunit": "^2.1.11",
+        "phpstan/phpstan-strict-rules": "^2.1.3",
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5 || ^13.4",
+        "slevomat/coding-standard": "^8.31.3",
+        "squizlabs/php_codesniffer": "^4.0.4"
     },
     "autoload": {
         "psr-4": {
@@ -32,12 +38,28 @@
         }
     },
     "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
         "sort-packages": true
     },
     "scripts": {
         "test": "@php vendor/bin/phpunit",
+        "phpcs": [
+            "@ensure-var",
+            "@php vendor/bin/phpcs -p -s --cache=var/phpcs.json"
+        ],
+        "phpstan": "@php vendor/bin/phpstan analyse",
+        "phpmd": "@php vendor/bin/phpmd analyze --ruleset phpmd.yml.dist",
+        "psalm": [
+            "@composer install --working-dir=tools/psalm --no-interaction --no-progress @no_additional_args",
+            "@php tools/psalm/vendor/bin/psalm --config=psalm.xml.dist --threads=2 --scan-threads=2"
+        ],
         "check": [
             "@composer validate --strict",
+            "@phpcs",
+            "@phpstan",
+            "@phpmd",
             "@test"
         ],
         "coverage": [
@@ -50,8 +72,9 @@
             "@php tools/infection/vendor/bin/infection --threads=4 --min-msi=100 --min-covered-msi=100 --show-mutations"
         ],
         "summary": [
-            "@php -r \"is_dir('var') || mkdir('var') || exit(1);\"",
+            "@ensure-var",
             "@php vendor/bin/pdepend --summary-xml=var/summary.xml src"
-        ]
+        ],
+        "ensure-var": "@php -r \"is_dir('var') || mkdir('var') || exit(1);\" --"
     }
 }

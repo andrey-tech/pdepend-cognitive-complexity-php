@@ -1,0 +1,11 @@
+{
+    "name": "andrey-tech/cogc-psalm",
+    "description": "Static analysis for the Cognitive Complexity plugin",
+    "license": "MIT",
+    "require": {
+        "vimeo/psalm": "^7.56.1"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

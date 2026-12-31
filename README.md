@@ -127,13 +127,16 @@ run `composer update` to resolve compatible package versions.
 
 ```sh
 composer check
+composer psalm
 composer coverage
 composer mutation
 ```
 
-- `composer check` runs `composer validate --strict` to check the package for publication, then runs both
-  PHPUnit suites. To run a single suite, use `vendor/bin/phpunit --testsuite=unit` or
+- `composer check` runs `composer validate --strict`, PHP_CodeSniffer, PHPStan, PHPMD, and both PHPUnit suites.
+- `composer test` runs only PHPUnit. To run a single suite, use `vendor/bin/phpunit --testsuite=unit` or
   `vendor/bin/phpunit --testsuite=integration`.
+- `composer psalm` installs Psalm 7 separately in `tools/psalm` and checks `src/` and `tests/` at level 1.
+  Run it on PHP 8.5, as in CI. Its dependencies and lock file are separate from the plugin's.
 - `composer coverage` measures line, branch, and path coverage for the unit tests. Open the HTML report
   at `var/tests/coverage/index.html`.
 - `composer mutation` installs Infection separately in `tools/infection`, runs the unit tests against mutations
@@ -156,16 +159,23 @@ Then [configure PDepend](#configuration) in the consuming project.
 
 ### Static analysis
 
-Install Psalm 7 and PHPMD 3 separately. After running `composer install`, run both tools from the project root.
+Composer installs PHP_CodeSniffer, PHPStan, and PHPMD as development dependencies.
+Run each check separately from the project root.
 
 ```sh
-psalm --config=psalm.xml.dist
-phpmd analyze --ruleset phpmd.yml.dist
+composer phpcs
+composer phpstan
+composer phpmd
 ```
 
-Psalm checks `src/` and `tests/` at level 1. PHPMD checks `src/`. Its `UnusedFormalParameter` rule
-allows unused parameters named `$analyzer` because `Progress::startAnalyzer()` must accept this parameter
-to implement the PDepend interface.
+PHP_CodeSniffer and PHPStan check `src/` and `tests/` and target PHP 8.1. PHPMD checks `src/` only.
+
+- PHP_CodeSniffer uses `phpcs.xml.dist` to check PSR-12 and additional rules from the Generic, Squiz,
+  and Slevomat standards. It requires classes to be `final` or `abstract`.
+- PHPStan uses `phpstan.neon.dist` to run level 9 with strict rules, PHPUnit support, and checks for
+  missing or overly broad `@throws` declarations.
+- PHPMD uses `phpmd.yml.dist`. Its `UnusedFormalParameter` rule allows unused parameters named `$analyzer`
+  because `Progress::startAnalyzer()` must accept this parameter to implement the PDepend interface.
 
 ### GitHub Actions
 
@@ -173,10 +183,10 @@ The [Tests workflow](https://github.com/andrey-tech/pdepend-cognitive-complexity
 runs on every push and pull request. You can also start it manually from the Actions tab.
 Each job installs dependencies and runs `composer check` for one PHP version from 8.1 through 8.5.
 
-The PHP 8.5 job also runs `composer coverage` and `composer mutation`. It requires 100% line and branch
-coverage, a 100% mutation score indicator (MSI), and a 100% covered MSI. It reports path coverage
-without enforcing a minimum. The `quality-php-8.5` artifact contains the PHPUnit and Infection reports
-and is available for seven days.
+The PHP 8.5 job also runs `composer coverage`, `composer psalm`, and `composer mutation`. It requires
+100% line and branch coverage, a 100% mutation score indicator (MSI), and a 100% covered MSI.
+It reports path coverage without enforcing a minimum. The `quality-php-8.5` artifact contains
+the PHPUnit and Infection reports and is available for seven days.
 
 ## Changelog
 

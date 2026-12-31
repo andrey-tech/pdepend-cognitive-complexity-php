@@ -34,7 +34,7 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
 
-      - name: Validate Composer manifest and run PHPUnit
+      - name: Validate Composer manifest and run PHPCS, PHPStan, PHPMD, and PHPUnit
         id: tests
         run: composer check
 
@@ -55,6 +55,10 @@ jobs:
               }
           }
           PHP
+
+      - name: Run Psalm
+        if: ${{ !cancelled() && matrix.php == '8.5' && steps.tests.outcome == 'success' }}
+        run: composer psalm
 
       - name: Run mutation tests
         if: ${{ !cancelled() && matrix.php == '8.5' && steps.tests.outcome == 'success' }}
