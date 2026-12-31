@@ -1,0 +1,54 @@
+{
+    "name": "andrey-tech/pdepend-cognitive-complexity",
+    "description": "Cognitive Complexity for the standard PDepend XML summary",
+    "type": "library",
+    "keywords": [
+        "pdepend",
+        "cognitive-complexity",
+        "code-quality",
+        "metrics",
+        "static-analysis"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.1",
+        "ext-dom": "*",
+        "ext-tokenizer": "*",
+        "pdepend/pdepend": "^3.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5 || ^13.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "AndreyTech\\Pdepend\\CognitiveComplexity\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AndreyTech\\Pdepend\\CognitiveComplexity\\Tests\\Unit\\": "tests/unit/",
+            "AndreyTech\\Pdepend\\CognitiveComplexity\\Tests\\Integration\\": "tests/integration/",
+            "AndreyTech\\Pdepend\\CognitiveComplexity\\Tests\\Support\\": "tests/Support/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit",
+        "check": [
+            "@composer validate --strict",
+            "@test"
+        ],
+        "coverage": [
+            "@putenv XDEBUG_MODE=coverage",
+            "@php vendor/bin/phpunit --testsuite=unit --path-coverage --coverage-text --coverage-html=var/tests/coverage"
+        ],
+        "mutation": [
+            "@composer install --working-dir=tools/infection --no-interaction --no-progress",
+            "@putenv XDEBUG_MODE=coverage",
+            "@php tools/infection/vendor/bin/infection --threads=4 --min-msi=100 --min-covered-msi=100 --show-mutations"
+        ],
+        "summary": "@php vendor/bin/pdepend --summary-xml=summary.xml src"
+    }
+}

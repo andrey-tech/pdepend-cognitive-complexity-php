@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<psalm
+    xmlns="https://getpsalm.org/schema/config"
+    errorLevel="1"
+    ensureOverrideAttribute="false"
+    runTaintAnalysis="true"
+    findUnusedCode="true"
+    findUnusedPsalmSuppress="true"
+    checkForThrowsDocblock="true"
+>
+    <projectFiles>
+        <directory name="src"/>
+        <directory name="tests"/>
+        <ignoreFiles>
+            <directory name="vendor"/>
+        </ignoreFiles>
+    </projectFiles>
+
+    <ignoreExceptions>
+        <classAndDescendants name="RuntimeException"/>
+        <classAndDescendants name="LogicException"/>
+    </ignoreExceptions>
+</psalm>

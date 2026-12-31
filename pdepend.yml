@@ -1,0 +1,4 @@
+pdepend:
+  extensions:
+    cognitive_complexity:
+      class: AndreyTech\Pdepend\CognitiveComplexity\Extension

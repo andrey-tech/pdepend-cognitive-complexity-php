@@ -1,0 +1,48 @@
+name: 'Cognitive Complexity for PDepend'
+bootstrap: vendor/autoload.php
+threads: 1
+
+paths:
+  - src
+
+exclude-pattern:
+  - '*tests/*'
+
+rules:
+  - ref: rulesets/codesize.xml
+
+  - ref: rulesets/cleancode.xml
+    exclude:
+      - StaticAccess
+
+  - ref: rulesets/controversial.xml
+
+  - ref: rulesets/design.xml
+    exclude:
+      - CouplingBetweenObjects
+
+  - ref: rulesets/design.xml/CouplingBetweenObjects
+    properties:
+      maximum: 15
+
+  - ref: rulesets/naming.xml
+    exclude:
+      - ShortVariable
+      - LongVariable
+
+  - ref: rulesets/naming.xml/ShortVariable
+    properties:
+      minimum: 2
+      exceptions: 'i,e,I'
+
+  - ref: rulesets/naming.xml/LongVariable
+    properties:
+      maximum: 25
+
+  - ref: rulesets/unusedcode.xml
+    exclude:
+      - UnusedFormalParameter
+
+  - ref: rulesets/unusedcode.xml/UnusedFormalParameter
+    properties:
+      exceptions: 'analyzer'

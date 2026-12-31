@@ -1,0 +1,7 @@
+services:
+  andrey_tech.cogc.factory:
+    class: AndreyTech\Pdepend\CognitiveComplexity\Factory
+    decorates: pdepend.analyzer_factory
+    arguments: ['@service_container']
+    calls:
+      - [decorate, ['@andrey_tech.cogc.factory.inner']]

@@ -1,0 +1,10 @@
+{
+    "$schema": "tools/infection/vendor/infection/infection/resources/schema.json",
+    "source": {"directories": ["src"]},
+    "phpUnit": {"customPath": "vendor/bin/phpunit"},
+    "testFrameworkExtraArgs": "--testsuite=unit",
+    "logs": {
+        "text": "var/infection.log",
+        "json": "var/infection.json"
+    }
+}
