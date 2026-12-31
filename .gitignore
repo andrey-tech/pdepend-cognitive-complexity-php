@@ -4,5 +4,3 @@
 /tools/infection/composer.lock
 /tools/infection/vendor/
 /var/
-/.phpunit.cache/
-/summary.xml

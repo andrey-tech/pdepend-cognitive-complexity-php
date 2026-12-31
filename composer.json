@@ -49,6 +49,9 @@
             "@putenv XDEBUG_MODE=coverage",
             "@php tools/infection/vendor/bin/infection --threads=4 --min-msi=100 --min-covered-msi=100 --show-mutations"
         ],
-        "summary": "@php vendor/bin/pdepend --summary-xml=summary.xml src"
+        "summary": [
+            "@php -r \"is_dir('var') || mkdir('var') || exit(1);\"",
+            "@php vendor/bin/pdepend --summary-xml=var/summary.xml src"
+        ]
     }
 }

@@ -47,14 +47,16 @@ Other plugins can decorate the same factory as long as each uses a distinct metr
 Run PDepend from the directory containing `pdepend.yml`. Replace `src` with the directory you want to analyze.
 
 ```sh
-vendor/bin/pdepend --summary-xml=summary.xml src
+mkdir -p var
+vendor/bin/pdepend --summary-xml=var/summary.xml src
 ```
 
 To specify the configuration file explicitly, use an absolute path.
 PDepend 3.1.0 may resolve relative paths against its own resources directory.
 
 ```sh
-vendor/bin/pdepend --configuration="$PWD/pdepend.yml" --summary-xml=summary.xml src
+mkdir -p var
+vendor/bin/pdepend --configuration="$PWD/pdepend.yml" --summary-xml=var/summary.xml src
 ```
 
 ## Read the report
@@ -118,7 +120,7 @@ composer install
 composer summary
 ```
 
-`composer summary` analyzes `src/` and writes `summary.xml` to the package root.
+`composer summary` creates `var/` if needed, analyzes `src/`, and writes the report to `var/summary.xml`.
 
 Install dependencies separately for each PHP version. If you switch PHP versions in the same working directory,
 run `composer update` to resolve compatible package versions.
