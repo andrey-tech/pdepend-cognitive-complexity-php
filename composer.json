@@ -1,5 +1,5 @@
 {
-    "name": "andrey-tech/pdepend-cognitive-complexity",
+    "name": "andrey-tech/pdepend-cognitive-complexity-php",
     "description": "Cognitive Complexity for the standard PHP Depend XML summary",
     "type": "library",
     "keywords": [

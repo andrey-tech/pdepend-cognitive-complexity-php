@@ -2,19 +2,19 @@
 
 ![PDepend Cognitive Complexity logo](./assets/pdepend-cognitive-complexity-logo.png)
 
-[![Latest stable version](https://img.shields.io/packagist/v/andrey-tech/pdepend-cognitive-complexity.svg)](https://packagist.org/packages/andrey-tech/pdepend-cognitive-complexity)
-[![Total downloads](https://img.shields.io/packagist/dt/andrey-tech/pdepend-cognitive-complexity.svg)](https://packagist.org/packages/andrey-tech/pdepend-cognitive-complexity)
+[![Latest stable version](https://img.shields.io/packagist/v/andrey-tech/pdepend-cognitive-complexity-php.svg)](https://packagist.org/packages/andrey-tech/pdepend-cognitive-complexity-php)
+[![Total downloads](https://img.shields.io/packagist/dt/andrey-tech/pdepend-cognitive-complexity-php.svg)](https://packagist.org/packages/andrey-tech/pdepend-cognitive-complexity-php)
 [![PHP ^8.1](https://img.shields.io/badge/PHP-%5E8.1-777BB4.svg)](composer.json)
 [![PDepend ^3.1](https://img.shields.io/badge/PDepend-%5E3.1-5555AA.svg)](composer.json)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[![Tests](https://github.com/andrey-tech/pdepend-cognitive-complexity/actions/workflows/tests.yml/badge.svg)](https://github.com/andrey-tech/pdepend-cognitive-complexity/actions/workflows/tests.yml)
-[![Line coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/andrey-tech/pdepend-cognitive-complexity/badges/coverage.json)](https://github.com/andrey-tech/pdepend-cognitive-complexity/actions/workflows/tests.yml)
-[![Mutation score indicator (MSI)](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/andrey-tech/pdepend-cognitive-complexity/badges/msi.json)](https://github.com/andrey-tech/pdepend-cognitive-complexity/actions/workflows/tests.yml)
-[![PHPStan level 9](https://img.shields.io/badge/PHPStan-level%209-brightgreen.svg)](phpstan.neon.dist)
-[![Psalm level 1](https://img.shields.io/badge/Psalm-level%201-brightgreen.svg)](psalm.xml.dist)
+[![Tests](https://github.com/andrey-tech/pdepend-cognitive-complexity-php/actions/workflows/tests.yml/badge.svg)](https://github.com/andrey-tech/pdepend-cognitive-complexity-php/actions/workflows/tests.yml)
+[![Line coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/andrey-tech/pdepend-cognitive-complexity-php/badges/coverage.json)](https://github.com/andrey-tech/pdepend-cognitive-complexity-php/actions/workflows/tests.yml)
+[![Mutation score indicator (MSI)](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/andrey-tech/pdepend-cognitive-complexity-php/badges/msi.json)](https://github.com/andrey-tech/pdepend-cognitive-complexity-php/actions/workflows/tests.yml)
+[![PHPStan level 9](https://img.shields.io/badge/PHPStan-level%209-brightgreen.svg)](https://github.com/andrey-tech/pdepend-cognitive-complexity-php/blob/HEAD/phpstan.neon.dist)
+[![Psalm level 1](https://img.shields.io/badge/Psalm-level%201-brightgreen.svg)](https://github.com/andrey-tech/pdepend-cognitive-complexity-php/blob/HEAD/psalm.xml.dist)
 
-`andrey-tech/pdepend-cognitive-complexity` is an extension for [PHP Depend (PDepend)](https://github.com/pdepend/pdepend).
+`andrey-tech/pdepend-cognitive-complexity-php` is an extension for [PHP Depend (PDepend)](https://github.com/pdepend/pdepend).
 It calculates Cognitive Complexity for PHP functions and methods and adds the scores to PDepend's
 standard `--summary-xml` report as `cogc` attributes.
 
@@ -34,7 +34,7 @@ The scoring rules are based on [Appendix B of SonarSource's Cognitive Complexity
 ## Installation
 
 ```sh
-composer require --dev andrey-tech/pdepend-cognitive-complexity
+composer require --dev andrey-tech/pdepend-cognitive-complexity-php
 ```
 
 ## Configuration
@@ -42,7 +42,7 @@ composer require --dev andrey-tech/pdepend-cognitive-complexity
 If your project has no `pdepend.yml`, copy the [example configuration](pdepend.yml) to the project root.
 
 ```sh
-cp vendor/andrey-tech/pdepend-cognitive-complexity/pdepend.yml .
+cp vendor/andrey-tech/pdepend-cognitive-complexity-php/pdepend.yml .
 ```
 
 If you already have a configuration file, add `cognitive_complexity` under `pdepend.extensions`.
